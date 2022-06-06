@@ -1,6 +1,20 @@
-# Getting Started with Create React App
+# PathViewer component :)
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## Install
+```
+npm install git+https://[TOKEN_REMOVED]@gitlab.com/editide/components/path-viewer.git
+```
+
+or 
+
+```
+yarn add git+https://[TOKEN_REMOVED]@gitlab.com/editide/components/path-viewer.git
+```
+
+## Usage
+See [/src/App/App.js](/src/App/App.js) code, you can also just `yarn` and then `yarn start` to see it in action :)
 
 ## Available Scripts
 
