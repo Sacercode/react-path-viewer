@@ -2,7 +2,8 @@
   "name": "path-viewer",
   "version": "0.1.0",
   "private": true,
-  "main": "src/index.js",
+  "source": "src/index.js",
+  "main": "dist/index.js",
   "module": "dist/index.js",
   "dependencies": {
     "@babel/polyfill": "^7.12.1",
