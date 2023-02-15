@@ -62,9 +62,9 @@ function PathViewer({
                         
                         {(index === currentPath.length - 1 && lastPathElement) ? (
                             lastPathElement(path)
-                        ) : (
-                            { path }
-                        )}
+                        ) : 
+                            path
+                        }
                     </span>
                 )
             )}
