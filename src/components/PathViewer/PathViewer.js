@@ -1,4 +1,5 @@
 import React, { Fragment } from "react";
+import "./PathViewer.scss";
 
 function PathViewer({
     prepend,
