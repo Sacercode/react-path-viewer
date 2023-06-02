@@ -1,4 +1,5 @@
 import React, { Fragment } from "react";
+import "./PathViewer.scss";
 
 function PathViewer({
     prepend,
@@ -59,12 +60,15 @@ function PathViewer({
                         key={path}
                     >
                         {index !== 0 && " / "}
-                        { path }
-                        {index === currentPath.length - 1 && " "}
+                        
+                        {(index === currentPath.length - 1 && lastPathElement) ? (
+                            lastPathElement(path)
+                        ) : 
+                            path
+                        }
                     </span>
                 )
             )}
-            {lastPathElement}
         </div>
     );
 
