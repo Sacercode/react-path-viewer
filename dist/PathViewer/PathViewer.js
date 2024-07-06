@@ -6,7 +6,6 @@ function PathViewer({
   currentPath,
   setCurrentPath,
   goBack,
-  goTo,
   goHome,
   lastPathElement,
   onChange,
@@ -47,7 +46,7 @@ function PathViewer({
       backToPath(index);
     },
     key: path
-  }, index !== 0 && " / ", index === currentPath.length - 1 && lastPathElement ? lastPathElement(path, goTo) : path)));
+  }, index !== 0 && " / ", index === currentPath.length - 1 && lastPathElement ? lastPathElement : path)));
 
   if (prepend || append) {
     return /*#__PURE__*/React.createElement("div", {
