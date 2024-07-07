@@ -7,6 +7,7 @@ function PathViewer({
     setCurrentPath,
     goBack,
     goHome,
+    goTo,
     lastPathElement,
     onChange,
     append,
@@ -62,7 +63,7 @@ function PathViewer({
                         {index !== 0 && " / "}
                         
                         {(index === currentPath.length - 1 && lastPathElement) ? (
-                            lastPathElement
+                            <lastPathElement go={goTo}/>
                         ) : 
                             path
                         }
