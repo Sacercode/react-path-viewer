@@ -42,14 +42,18 @@ function PathViewer({
     onClick: triggerChangeWith(goBack)
   }, "\u25C0\uFE0F"), goHome && /*#__PURE__*/React.createElement("span", {
     onClick: triggerChangeWith(goHome)
-  }, "\uD83C\uDFE0")), "\xA0/\xA0", currentPath.map((path, index) => /*#__PURE__*/React.createElement("span", {
-    onClick: () => {
-      backToPath(index);
-    },
-    key: path
-  }, index !== 0 && " / ", index === currentPath.length - 1 && LastPathElement ? /*#__PURE__*/React.createElement(LastPathElement, {
-    go: goTo
-  }) : path)));
+  }, "\uD83C\uDFE0")), "\xA0/\xA0", currentPath.map((path, index) => {
+    const displayLastElement = index === currentPath.length - 1 && LastPathElement;
+    return /*#__PURE__*/React.createElement("span", {
+      onClick: () => {
+        if (!displayLastElement) {
+          backToPath(index);
+        }
+      }
+    }, index !== 0 && " / ", displayLastElement ? /*#__PURE__*/React.createElement(LastPathElement, {
+      path: path
+    }) : path);
+  }));
 
   if (prepend || append) {
     return /*#__PURE__*/React.createElement("div", {
