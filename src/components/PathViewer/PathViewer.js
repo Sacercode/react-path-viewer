@@ -12,7 +12,6 @@ function PathViewer({
     onChange,
     append,
 }) {
-
     function backToPath(index) {
         var tmp = [...currentPath];
         while(tmp.length - 1 !== index) {
@@ -51,24 +50,28 @@ function PathViewer({
             )}
             &nbsp;/&nbsp;
             { currentPath.map(
-                (path, index) => (
-                    <span
-                        onClick={
-                            () => {
-                                backToPath(index);
+                (path, index) => {
+                    const displayLastElement = index === currentPath.length - 1 && LastPathElement;
+                    return (
+                        <span
+                            onClick={
+                                () => {
+                                    if (!displayLastElement) {
+                                        backToPath(index);
+                                    }
+                                }
                             }
-                        }
-                        key={path}
-                    >
-                        {index !== 0 && " / "}
-                        
-                        {(index === currentPath.length - 1 && LastPathElement) ? (
-                            <LastPathElement go={goTo}/>
-                        ) : 
-                            path
-                        }
-                    </span>
-                )
+                        >
+                            {index !== 0 && " / "}
+                            
+                            {displayLastElement ? (
+                                <LastPathElement path={path}/>
+                            ) : 
+                                path
+                            }
+                        </span>
+                    )
+                }
             )}
         </div>
     );
