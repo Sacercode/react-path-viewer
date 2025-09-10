@@ -1,6 +1,44 @@
+:root {
+    --pv-color-text: #333;
+    --pv-color-clickable-text: #1b165b;
+    --pv-color-hover: #f0f0f0;
+    --pv-color-background: #fff;
+    --pv-color-border: #ccc;
+}
+
 .path {
-    &, &__wrapper {
+    &-viewer, &__wrapper, &__actions {
         display: flex;
         align-items: center;
+    }
+
+    &__wrapper {
+        select {
+            border: 0;
+            width: 18px;
+        }
+    }
+
+    &__element {
+        color: var(--pv-color-text);
+        text-decoration: none;
+        padding: 2px 8px;
+        border-radius: 5px;
+        font-size: 1rem;
+        &:not(.old-path):has(+.old-path) {
+            text-decoration: underline;
+        }
+        &.old-path {
+            opacity: 0.5;
+        }
+    }
+}
+
+.clickable {
+    font-weight: bold;
+    color: var(--pv-color-clickable-text);
+    &:hover {
+        cursor: pointer;
+        background-color: var(--pv-color-hover);
     }
 }
