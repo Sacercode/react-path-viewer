@@ -35,18 +35,13 @@ function PathViewer({
         };
     }
 
-    console.log("");
-    console.log("currentPathString : %o", currentPathString);
-    console.log("history", history);
     const lastHistory = history[history.length - 2];
     const previousPathIncludeCurrent = lastHistory && lastHistory.includes(currentPathString);
-    console.log("previousPathIncludeCurrent", previousPathIncludeCurrent);
     const pathToDisplay = previousPathIncludeCurrent ?
         lastHistory.replace("/", "").split("/")
     :
         currentPath
     ;
-    console.log("pathToDisplay", pathToDisplay);
 
     const pathElement = (
         <div className="path-viewer">
@@ -55,12 +50,14 @@ function PathViewer({
                     <Fragment>
                         { goBack && (
                             <span
+                                data-testid="back-button"
                                 className="clickable"
                                 onClick={triggerChangeWith(goBack)} 
                             >◀️</span>
                         )}
                         { goHome && (
                             <span
+                                data-testid="home-button"
                                 className="clickable"
                                 onClick={triggerChangeWith(goHome)}
                             >🏠</span>
@@ -137,6 +134,7 @@ function PathViewer({
         <div className="path__wrapper">
             { prepend }
             { pathElement }
+            { append }
             {history && (
                 <select 
                     onChange={
@@ -161,7 +159,6 @@ function PathViewer({
                     )}
                 </select>
             )}
-            { append }
         </div>
     );
 }
