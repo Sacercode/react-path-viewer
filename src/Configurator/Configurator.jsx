@@ -1,9 +1,9 @@
-import './App.css';
-import PathViewer from '../components';
+import './Configurator.css';
+import PathViewer from '..';
 import { usePath } from '@sacercode/react-use-path';
 import React, { useRef } from 'react';
 
-function App() {
+function Configurator() {
     const pathData = usePath();
     const targetPathInputRef = useRef(null);
 
@@ -33,4 +33,4 @@ function App() {
     );
 }
 
-export default App;
+export default Configurator;

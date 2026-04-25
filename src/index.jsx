@@ -1,12 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App/App';
+import Configurator from './components/Configurator/Configurator';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('path-viewer'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Configurator />
   </React.StrictMode>
 );
 

@@ -3,6 +3,7 @@ import { usePath } from "@sacercode/react-use-path";
 import "./PathViewer.scss";
 function PathViewer({
   pathData,
+  hideButtonsWhenEmptyPath = true,
   suggestedKeys,
   LastPathElement,
   onChange,
@@ -25,26 +26,23 @@ function PathViewer({
     return () => {
       fn();
       if (onChange) {
-        onChange();
+        onChange(currentPath);
       }
     };
   }
-  console.log("");
-  console.log("currentPathString : %o", currentPathString);
-  console.log("history", history);
   const lastHistory = history[history.length - 2];
   const previousPathIncludeCurrent = lastHistory && lastHistory.includes(currentPathString);
-  console.log("previousPathIncludeCurrent", previousPathIncludeCurrent);
   const pathToDisplay = previousPathIncludeCurrent ? lastHistory.replace("/", "").split("/") : currentPath;
-  console.log("pathToDisplay", pathToDisplay);
   const pathElement = /*#__PURE__*/React.createElement("div", {
     className: "path-viewer"
   }, /*#__PURE__*/React.createElement("div", {
     className: "path-viewer__actions"
-  }, currentPath.length > 0 && /*#__PURE__*/React.createElement(Fragment, null, goBack && /*#__PURE__*/React.createElement("span", {
+  }, !(currentPath.length === 0 && hideButtonsWhenEmptyPath) && /*#__PURE__*/React.createElement(Fragment, null, goBack && /*#__PURE__*/React.createElement("span", {
+    "data-testid": "back-button",
     className: "clickable",
     onClick: triggerChangeWith(goBack)
   }, "\u25C0\uFE0F"), goHome && /*#__PURE__*/React.createElement("span", {
+    "data-testid": "home-button",
     className: "clickable",
     onClick: triggerChangeWith(goHome)
   }, "\uD83C\uDFE0"))), /*#__PURE__*/React.createElement("div", {
@@ -84,7 +82,14 @@ function PathViewer({
   })));
   return /*#__PURE__*/React.createElement("div", {
     className: "path__wrapper"
-  }, prepend, pathElement, history && /*#__PURE__*/React.createElement("select", {
+  }, prepend, pathElement, append, history && /*#__PURE__*/React.createElement("div", {
+    id: "path-history"
+  }, /*#__PURE__*/React.createElement("label", {
+    title: "History",
+    htmlFor: "history-select"
+  }, "\u23F2\uFE0F"), /*#__PURE__*/React.createElement("select", {
+    id: "history-select",
+    name: "history-select",
     onChange: e => {
       const index = history.indexOf(e.target.value);
       history.splice(index, history.length - index);
@@ -96,6 +101,77 @@ function PathViewer({
   }), history.map((path, index) => /*#__PURE__*/React.createElement("option", {
     key: index,
     value: path
-  }, path))), append);
+  }, path)))));
 }
+export const schema = {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "PathViewer React Component",
+  "description": "Visualize a path to a specific resource.",
+  "properties": {
+    "pathData": {
+      "type": "object",
+      "description": "Path data object containing navigation methods and current path state",
+      "properties": {
+        "currentPath": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Array of path segments representing the current path"
+        },
+        "currentPathString": {
+          "type": "string",
+          "description": "String representation of the current path"
+        },
+        "setCurrentPath": {
+          "type": "function",
+          "description": "Function to set the current path"
+        },
+        "goTo": {
+          "type": "function",
+          "description": "Function to navigate to a specific path"
+        },
+        "goBack": {
+          "type": "function",
+          "description": "Function to navigate back in the path"
+        },
+        "goHome": {
+          "type": "function",
+          "description": "Function to navigate to the root path"
+        }
+      }
+    },
+    "hideButtonsWhenEmptyPath": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to hide navigation buttons when the path is empty"
+    },
+    "suggestedKeys": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "description": "Array of arrays containing suggested keys for each path level"
+    },
+    "LastPathElement": {
+      "type": "function",
+      "description": "React component to render the last path element"
+    },
+    "onChange": {
+      "type": "function",
+      "description": "Callback function triggered when path changes"
+    },
+    "prepend": {
+      "description": "React node to render before the path viewer"
+    },
+    "append": {
+      "description": "React node to render after the path viewer"
+    }
+  },
+  "additionalProperties": false
+};
 export default PathViewer;
