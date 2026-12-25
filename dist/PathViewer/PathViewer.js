@@ -51,7 +51,9 @@ function PathViewer({
     const isLastElement = index === currentPath.length - 1;
     const displayLastElement = isLastElement && LastPathElement;
     const isOldPath = previousPathIncludeCurrent && index >= currentPath.length;
-    return /*#__PURE__*/React.createElement(React.Fragment, null, index !== 0 && " / ", /*#__PURE__*/React.createElement("span", {
+    return /*#__PURE__*/React.createElement(Fragment, {
+      key: index
+    }, index !== 0 && " / ", /*#__PURE__*/React.createElement("span", {
       className: `path__element ${!isLastElement && "clickable"} ${isOldPath ? "old-path" : ""}`,
       onClick: () => {
         if (!displayLastElement && !isLastElement) {

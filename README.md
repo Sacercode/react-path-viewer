@@ -1,7 +1,7 @@
 # PathViewer
 
 [![Coverage Status](./coverage/badges.svg)](./coverage/index.html)
-[![Tests](https://img.shields.io/badge/tests-31%20passed-brightgreen.svg)](./coverage/index.html)
+[![Tests](https://img.shields.io/badge/tests-32%20passed-brightgreen.svg)](./coverage/index.html)
 
 A react component that display the path to a given ressource using [@sacercode/react-use-path](https://github.com/Sacercode/react-use-path).
 

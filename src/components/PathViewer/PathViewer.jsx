@@ -74,7 +74,7 @@ function PathViewer({
                         const displayLastElement = isLastElement && LastPathElement;
                         const isOldPath = previousPathIncludeCurrent && index >= currentPath.length;
                         return (
-                            <>
+                            <Fragment key={index}>
                                 {index !== 0 && " / "}
                                 
                                 <span
@@ -123,7 +123,7 @@ function PathViewer({
                                         </select>
                                     )}
                                 </span>
-                            </>
+                            </Fragment>
                         )
                     }
                 )}

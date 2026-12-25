@@ -25,6 +25,16 @@ describe('PathViewer', () => {
         mockUsePath.mockReturnValue(defaultPathData);
     });
 
+    // First test of the file: React only reports a missing key once
+    it('should give a unique key to each path element', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(<PathViewer />);
+
+        expect(consoleError).not.toHaveBeenCalled();
+        consoleError.mockRestore();
+    });
+
     describe('Basic rendering', () => {
         it('should render component with default path', () => {
             render(<PathViewer />);
